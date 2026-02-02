@@ -35,7 +35,7 @@ import { TextAlignJustify } from 'lucide-react'
             <Button
                 key={link.href}
                 href={link.href}
-                sx={{  fontWeight: 800 , color: theme.palette.primary.main}}
+                sx={{  fontWeight: 800 }}
             >
                 {link.label}
             </Button>

@@ -2,25 +2,20 @@
 
 import { Box, Typography, Container, Grid, Chip, Stack, useTheme } from '@mui/material'
 import { motion } from 'framer-motion'
+import data from '../../data/data.json';
 
 function About() {
-    const skills = ["React", "Next.js", "Material UI", "TypeScript"]
     const theme = useTheme()
 
     return (
         <Box
         id='about'
         component="section"
-        sx={{
-            width: '100%',
-            py: { xs: 10, md: 15 },
-            bgcolor: theme.palette.background.default,
-        }}
         >
         <Container maxWidth="lg">
             <Grid container spacing={6} alignItems="center">
             
-            <Grid size={{xs:12,md:5}}>
+            <Grid size={{ xs: 12, md: 5 }}>
                 <Box
                 component={motion.div}
                 initial={{ opacity: 0, x: -20 }}
@@ -36,19 +31,19 @@ function About() {
                 }}
                 >
                 <Typography variant="h4" sx={{ fontWeight: 700, mb: 2 }}>
-                    2026
+                    {new Date().getFullYear()}
                 </Typography>
                 <Typography variant="body2" sx={{ opacity: 0.9, textTransform: 'uppercase', tracking: 1 }}>
                     The Journey So Far
                 </Typography>
-                <Box sx={{ mt: 4, pt: 4, borderTop: '1px solid rgba(255,255,255,0.2)' }}>
+                <Stack spacing={1}>
                     <Typography variant="h6" sx={{ fontWeight: 600 }}>Mena Analytics</Typography>
                     <Typography variant="body2" sx={{ opacity: 0.8 }}>Front-end Internship</Typography>
-                </Box>
+                </Stack>
                 </Box>
             </Grid>
 
-            <Grid size={{xs:12,md:7}}>
+            <Grid size={{ xs: 12, md: 7 }}>
                 <Box
                 component={motion.div}
                 initial={{ opacity: 0, y: 20 }}
@@ -67,27 +62,23 @@ function About() {
                     variant="h3" 
                     sx={{ fontWeight: 800, mt: 1, mb: 3, color: theme.palette.text.primary, lineHeight: 1.2 }}
                 >
-                    Turning ideas into <strong style={{color:'#3b82f6'}}>clean,</strong> usable web interfaces
+                    Turning ideas into <strong style={{ color:theme.palette.primary.light }}>clean,</strong> usable web interfaces
                 </Typography>
 
                 <Typography 
                     variant="body1" 
                     sx={{ color: 'text.secondary', fontSize: '1.1rem', lineHeight: 1.8, mb: 4 }}
                 >
-                    Hi! I’m Samia, a passionate Front-end Developer currently gaining hands-on experience as an intern at <strong>Mena Analytics</strong>. 
+                    Hi! I’m {data.name}, a passionate Front-end Developer currently gaining hands-on experience as an intern at <strong>Mena Analytics</strong>. 
                     I specialize in building interactive interfaces where data meets design, ensuring complex insights are not just seen, but understood.
                 </Typography>
 
                 <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-                    {skills.map((skill) => (
+                    {data.skills.map((skill) => (
                     <Chip 
                         key={skill} 
                         label={skill} 
-                        variant="outlined" 
                         sx={{ 
-                            fontWeight: 600, 
-                            borderRadius: '8px',
-                            borderColor: 'rgba(25, 118, 210, 0.2)',
                             '&:hover': { bgcolor: 'primary.light', color: 'white' }
                         }} 
                     />
@@ -101,5 +92,4 @@ function About() {
         </Box>
     )
     }
-
 export default About

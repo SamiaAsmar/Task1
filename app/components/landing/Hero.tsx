@@ -1,6 +1,6 @@
 'use client'
 
-import { Box, Typography, Container, useTheme } from '@mui/material'
+import { Box, Typography, Container, useTheme, Stack, Chip } from '@mui/material'
 import Image from 'next/image'
 import logo from '../../../public/Typing-bro-2.svg'
 import { motion, Variants } from 'framer-motion'
@@ -35,22 +35,20 @@ function Hero() {
     }
 
     return (
-        <Box
+        <Stack
             component="section"
             id="home"
             sx={{
                 width: '100%',
                 minHeight: '90dvh',
-                display: 'flex',
                 alignItems: 'center',
                 overflow: 'hidden',
                 background: theme.palette.background.default,
             }}
         >
             <Container maxWidth="lg">
-                <Box
+                <Stack
                     sx={{
-                        display: 'flex',
                         flexDirection: { xs: 'column-reverse', md: 'row' },
                         alignItems: 'center',
                         justifyContent: 'space-between',
@@ -64,30 +62,12 @@ function Hero() {
                         variants={fadeUp}
                         sx={{ maxWidth: { xs: '100%', md: '540px' }, textAlign: { xs: 'center', md: 'left' } }}
                     >
-                        <Box
-                            sx={{
-                                display: 'inline-block',
-                                px: 2,
-                                py: 0.5,
-                                mb: 3,
-                                borderRadius: '100px',
-                                bgcolor: 'primary.main',
-                                color: '#fff',
-                                fontSize: '0.75rem',
-                                fontWeight: 700,
-                                letterSpacing: '1px',
-                                textTransform: 'uppercase',
-                                boxShadow: '0px 4px 10px rgba(25, 118, 210, 0.2)',
-                            }}
-                        >
-                            Internship · Mena Analytics
-                        </Box>
-
+                        <Chip label="Internship · Mena Analytics" variant="outlined"/>
+                        <Stack spacing={2}>
                         <Typography
                             variant="h2"
                             sx={{
                                 fontWeight: 800,
-                                mb: 2,
                                 letterSpacing: '-0.03em',
                                 color: theme.palette.text.primary,
                                 fontSize: { xs: '2.5rem', md: '3.75rem' },
@@ -103,13 +83,13 @@ function Hero() {
                                 fontSize: '1.15rem',
                                 lineHeight: 1.7,
                                 color: 'text.secondary',
-                                mb: 4,
                             }}
                         >
                             Starting my journey as a <strong>Front-end Developer</strong>. 
                             Building the future of data visualization with the team at 
                             <span style={{ color: theme.palette.text.primary, fontWeight: 600 }}> Mena Analytics</span>.
                         </Typography>
+                        </Stack>
                     </Box>
 
                     <Box
@@ -124,17 +104,7 @@ function Hero() {
                             justifyContent: 'center'
                         }}
                     >
-                        <Box 
-                            sx={{
-                                position: 'absolute',
-                                width: '80%',
-                                height: '80%',
-                                borderRadius: '50%',
-                                background: 'radial-gradient(circle, rgba(25, 118, 210, 0.1) 0%, rgba(25, 118, 210, 0) 70%)',
-                                zIndex: 0,
-                                filter: 'blur(40px)'
-                            }}
-                        />
+
                         <Image
                             src={logo}
                             alt="Samia Developer Illustration"
@@ -149,9 +119,9 @@ function Hero() {
                             }}
                         />
                     </Box>
-                </Box>
+                </Stack>
             </Container>
-        </Box>
+        </Stack>
     )
 }
 

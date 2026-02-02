@@ -1,6 +1,6 @@
 'use client'
 
-import { Box, Typography, Container, Grid, Paper, useTheme } from '@mui/material'
+import { Box, Typography, Container, Grid, Paper, useTheme, Chip } from '@mui/material'
 import { motion } from 'framer-motion'
 import CodeIcon from '@mui/icons-material/Code'
 import StorageIcon from '@mui/icons-material/Storage'
@@ -33,26 +33,26 @@ function Skills() {
         {
             title: "Data & UI",
             icon: <StorageIcon color="primary" />,
-            skills: ["Material UI" , "Tailwind CSS"],
+            skills: ["Material UI" , "Tailwind CSS" , "Shadcn"],
             description: "Visualizing complex analytics with interactive components."
         },
         {
             title: "Design Systems",
             icon: <ColorLensIcon color="primary" />,
-            skills: ["Figma", "Responsive Design", "SaaS UX", "Accessibility"],
+            skills: [ "Responsive Design", "SaaS UX", "Accessibility"],
             description: "Crafting pixel-perfect, user-centric interfaces."
         },
         {
             title:'Soft Skills',
             icon:<PsychologyIcon color="primary" />,
-            skills:["Problem Solving","Technical Writing","Teamwork","Fast Learning"],
+            skills:["Problem Solving","Teamwork","Fast Learning"],
             description: "Effective communication, teamwork, and adaptability in fast-paced environments."
 
         }
     ];
 
     return (
-        <Box id="skills" sx={{ py: 15, bgcolor: theme.palette.background.default }}>
+        <Box id="skills" sx={{ py: 15 }}>
             <Container maxWidth="lg">
                 <Box sx={{ textAlign: 'center', mb: 8 }}>
                     <Typography 
@@ -78,23 +78,16 @@ function Skills() {
                     >
 
                     {skillCategories.map((category, index) => (
-                        <Grid size={{xs:12,md:3}} key={index}>
-                            <Paper
+                        <Grid size={{xs: 12, md: 3}} key={index} display="flex">
+                            <Paper elevation={0}
                                 component={motion.div}
                                 whileHover={{ y: -5 }}
                                 variants={cardVariants}
                                 sx={{
-                                    p: 4,
-                                    height: '100%',
-                                    borderRadius: 4,
-                                    border: '1px solid #9ca3af',
-                                    boxShadow: 'none',
-                                    bgcolor:theme.palette.background.default,
-                                    transition: 'all 0.3s ease',
-                                    '&:hover': {
-                                        boxShadow: '0 8px 16px rgba(0,0,0,0.08)',
-                                        borderColor: 'primary.light'
-                                    }
+                                    flex: 1,
+                                    display: 'flex', 
+                                    flexDirection: 'column',
+                                    justifyContent: 'space-between',
                                 }}
                             >
                                 <Box sx={{ mb: 2 }}>{category.icon}</Box>
@@ -106,20 +99,12 @@ function Skills() {
                                 </Typography>
                                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                                     {category.skills.map((skill) => (
-                                        <Box
+                                        <Chip
                                             key={skill}
-                                            sx={{
-                                                px: 1.5,
-                                                py: 0.5,
-                                                borderRadius: 1,
-                                                bgcolor: theme.palette.background.default,
-                                                color: 'primary.main',
-                                                fontSize: '0.75rem',
-                                                fontWeight: 600
-                                            }}
-                                        >
-                                            {skill}
-                                        </Box>
+                                            label={skill}
+                                            />
+
+                                        
                                     ))}
                                 </Box>
                             </Paper>

@@ -10,10 +10,23 @@ interface Props {
 }
 
     export default function AppThemeProvider({ children }: Props) {
-    const [darkMode, setDarkMode] = useState(false);
+    const [darkMode, setDarkMode] = useState(() => {
+    if (typeof window !== 'undefined') {
+        const saved = localStorage.getItem('darkMode');
+        return saved === 'true';
+        }
+        return false; 
+    });
 
-    const toggleTheme = () => setDarkMode(!darkMode);
-
+    const toggleTheme = () => {
+        setDarkMode((prev) => {
+        const newMode = !prev;
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('darkMode', newMode.toString());
+        }
+        return newMode;
+        });
+    };
     return (
         <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
         <CssBaseline />

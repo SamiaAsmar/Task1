@@ -1,18 +1,23 @@
 'use client'
-
     import {
     Box, Container, Typography, Grid, Paper,
     Stack, Button, IconButton, useTheme
     } from "@mui/material";
-    import { Mail, Linkedin, Github, Send, MessageSquare, Sparkles } from "lucide-react";
-    import { motion } from "framer-motion";
+    import { Mail, Send, MessageSquare, Sparkles } from "lucide-react";
+    import { motion } from "framer-motion"
+    import data from '../../data/data.json';
+    import { SocialFactory, SocialType } from "../SocialLinks/socialFactory";
+
 
     export default function ContactSection() {
     const theme = useTheme()
-    const myEmail = "asmarsamia2003@gmail.com"
+    const socials: { type: SocialType; url: string }[] = [
+    { type: 'linkedin', url: 'https://linkedin.com/in/samia-asmar-52014431a/' },
+    { type: 'github', url: 'https://github.com/SamiaAsmar' },
+];
 
     return (
-        <Box id="contact" sx={{ py: { xs: 10, md: 15 }, bgcolor: theme.palette.background.default }}>
+        <Box id="contact" sx={{ py: { xs: 5, md: 10 } }}>
         <Container maxWidth="lg">
             <Grid container spacing={5} alignItems="center">
 
@@ -54,44 +59,25 @@
                 </Typography>
 
                 <Stack direction="row" spacing={2}>
-                    <Button
+                <Button
                     component="a"
-                    href={`mailto:${myEmail}`}
+                    href={`mailto:${data.myEmail}`}
                     variant="contained"
                     startIcon={<Mail size={20} />}
-                    sx={{
-                        borderRadius: '50px',
-                        px: 4,
-                        py: 1.5,
-                        textTransform: 'none',
-                        fontWeight: 700,
-                        boxShadow: '0 10px 20px rgba(25, 118, 210, 0.2)',
-                    }}
                     >
                     Email Me
-                    </Button>
+                </Button>
                     
                     <Stack direction="row" spacing={1}>
-                    {[
-                        { icon: <Linkedin size={22} />, link: "https://linkedin.com/in/samia-asmar-52014431a/" },
-                        { icon: <Github size={22} />, link: "https://github.com/SamiaAsmar" }
-                    ].map((social, index) => (
-                        <IconButton
-                        key={index}
-                        href={social.link}
-                        target="_blank"
-                        sx={{
-                            border: '1px solid #E2E8F0',
-                            borderRadius: '50%',
-                            p: 1.5,
-                            transition: '0.3s',
-                            '&:hover': { bgcolor: '#000', color: '#fff', transform: 'translateY(-3px)' }
-                        }}
-                        >
-                        {social.icon}
+                    {socials.map((social, index) => {
+                    const strategy = SocialFactory.create(social.type, social.url);
+                    return (
+                        <IconButton key={index} href={strategy.getLink()} target="_blank">
+                        {strategy.icon}
                         </IconButton>
-                    ))}
-                    </Stack>
+                    );
+                    })}
+                </Stack>
                 </Stack>
                 </Box>
             </Grid>
@@ -107,30 +93,9 @@
                 >
                 <Box sx={{
                     position: 'absolute',
-                    top: -20,
-                    right: -20,
-                    width: 150,
-                    height: 150,
-                    bgcolor: 'primary.light',
-                    borderRadius: '50%',
-                    filter: 'blur(60px)',
-                    opacity: 0.3,
-                    zIndex: 0
                 }} />
 
-                <Paper
-                    elevation={0}
-                    sx={{
-                    p: 5,
-                    borderRadius: "40px",
-                    border: '1px solid #E2E8F0',
-                    background: theme.palette.background.default,
-                    backdropFilter: 'blur(10px)',
-                    position: 'relative',
-                    zIndex: 1,
-                    boxShadow: '0 30px 60px rgba(0,0,0,0.05)'
-                    }}
-                >
+                <Paper elevation={0}>
                     <Stack spacing={4}>
                     <Box >
                         <MessageSquare size={40} color={theme.palette.primary.main} />
@@ -142,19 +107,12 @@
                         </Typography>
                     </Box>
 
-                    <Box 
-                        sx={{ 
-                        p: 3, 
-                        bgcolor: theme.palette.background.default, 
-                        borderRadius: '24px',
-                        border: '1px dashed #CBD5E1'
-                        }}
-                    >
+                    <Box>
                         <Typography variant="subtitle2" sx={{ color: 'text.primary', fontWeight: 700, mb: 0.5 }}>
                         Direct Email
                         </Typography>
                         <Typography variant="body2" sx={{ color: 'primary.main', fontWeight: 600 }}>
-                        {myEmail}
+                        {data.myEmail}
                         </Typography>
                     </Box>
 
@@ -164,14 +122,6 @@
                         href="https://www.linkedin.com/in/samia-asmar-52014431a/"
                         target="_blank"
                         endIcon={<Send size={18} />}
-                        sx={{
-                        borderRadius: '16px',
-                        py: 2,
-                        textTransform: 'none',
-                        fontWeight: 700,
-                        borderWidth: '2px',
-                        '&:hover': { borderWidth: '2px' }
-                        }}
                     >
                         Message on LinkedIn
                     </Button>
@@ -179,7 +129,6 @@
                 </Paper>
                 </Box>
             </Grid>
-
             </Grid>
         </Container>
         </Box>
