@@ -5,12 +5,13 @@
     } from "@mui/material";
     import { Mail, Send, MessageSquare, Sparkles } from "lucide-react";
     import { motion } from "framer-motion"
-    import data from '../../data/data.json';
     import { SocialFactory, SocialType } from "../SocialLinks/socialFactory";
+import { useData } from "@/app/context/DataContext";
 
 
     export default function ContactSection() {
     const theme = useTheme()
+    const {myEmail} = useData()
     const socials: { type: SocialType; url: string }[] = [
     { type: 'linkedin', url: 'https://linkedin.com/in/samia-asmar-52014431a/' },
     { type: 'github', url: 'https://github.com/SamiaAsmar' },
@@ -61,7 +62,7 @@
                 <Stack direction="row" spacing={2}>
                 <Button
                     component="a"
-                    href={`mailto:${data.myEmail}`}
+                    href={`mailto:${myEmail}`}
                     variant="contained"
                     startIcon={<Mail size={20} />}
                     >
@@ -112,7 +113,7 @@
                         Direct Email
                         </Typography>
                         <Typography variant="body2" sx={{ color: 'primary.main', fontWeight: 600 }}>
-                        {data.myEmail}
+                        {myEmail}
                         </Typography>
                     </Box>
 

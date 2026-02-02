@@ -2,10 +2,10 @@
 
 import { Box, Typography, Container, Grid, Chip, Stack, useTheme } from '@mui/material'
 import { motion } from 'framer-motion'
-import data from '../../data/data.json';
-
+import { useData } from '@/app/context/DataContext';
 function About() {
     const theme = useTheme()
+    const { skills , name } = useData()
 
     return (
         <Box
@@ -69,12 +69,12 @@ function About() {
                     variant="body1" 
                     sx={{ color: 'text.secondary', fontSize: '1.1rem', lineHeight: 1.8, mb: 4 }}
                 >
-                    Hi! I’m {data.name}, a passionate Front-end Developer currently gaining hands-on experience as an intern at <strong>Mena Analytics</strong>. 
+                    Hi! I’m {name}, a passionate Front-end Developer currently gaining hands-on experience as an intern at <strong>Mena Analytics</strong>. 
                     I specialize in building interactive interfaces where data meets design, ensuring complex insights are not just seen, but understood.
                 </Typography>
 
                 <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-                    {data.skills.map((skill) => (
+                    {skills.map((skill) => (
                     <Chip 
                         key={skill} 
                         label={skill} 
