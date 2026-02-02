@@ -19,5 +19,4 @@ function page() {
     </Box>
   )
 }
-
 export default page

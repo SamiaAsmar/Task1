@@ -115,5 +115,4 @@ function Skills() {
         </Box>
     )
 }
-
 export default Skills

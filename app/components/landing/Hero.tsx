@@ -124,5 +124,4 @@ function Hero() {
         </Stack>
     )
 }
-
 export default Hero
